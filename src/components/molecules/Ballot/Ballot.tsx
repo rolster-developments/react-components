@@ -1,7 +1,7 @@
 import { memo, ReactNode } from 'react';
 import { renderClassStatus } from '../../../helpers/css';
 import { RlsAvatar } from '../../atoms/Avatar/Avatar';
-import { RlsSkeletonText } from '../../atoms/SkeletonText/SkeletonText';
+import { RlsSkeleton } from '../../atoms/Skeleton/Skeleton';
 import { RlsComponent } from '../../definitions';
 
 interface BallotProps extends RlsComponent {
@@ -40,11 +40,11 @@ function RlsBallotComponent({
 
       <div className="rls-ballot__component">
         <div className="rls-ballot__title">
-          <RlsSkeletonText active={skeleton}>{children}</RlsSkeletonText>
+          {skeleton ? <RlsSkeleton /> : children}
         </div>
         {subtitle && (
           <div className="rls-ballot__subtitle">
-            <RlsSkeletonText active={skeleton}>{subtitle}</RlsSkeletonText>
+            {skeleton ? <RlsSkeleton /> : subtitle}
           </div>
         )}
       </div>
