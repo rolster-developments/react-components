@@ -132,13 +132,15 @@ function RlsAreaTextComponent({
   useEffect(() => {
     const source = formControl ? formControl.value : value;
 
-    const isEcho = Object.is(source, valueSent.current);
-    const isSame = Object.is(source, valueSource.current);
+    const valueIsEcho = Object.is(source, valueSent.current);
+    const valueIsSame = Object.is(source, valueSource.current);
 
     valueSource.current = source;
 
-    if (!isEcho && !isSame) {
+    if (!valueIsEcho && !valueIsSame) {
       const nextValue = String(source ?? '');
+
+      valueSent.current = source;
 
       if (valueArea !== nextValue) {
         setValueArea(nextValue);

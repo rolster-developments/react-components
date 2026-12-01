@@ -46,13 +46,15 @@ function RlsInputPasswordComponent({
     if (formControl && !Object.is(formControl.value, valueSent.current)) {
       const valueControl = formControl.value ?? '';
 
+      valueSent.current = formControl.value;
+
       if (valueInput !== valueControl) {
         setValueInput(valueControl);
       }
     }
   }, [formControl?.value]);
 
-  const _onChange = useCallback(
+  const onChangePassword = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
       const value = event.target.value;
 
@@ -65,7 +67,7 @@ function RlsInputPasswordComponent({
     [formControl, onValue]
   );
 
-  const _onKeyDown = useCallback(
+  const onKeyDownPassword = useCallback(
     (event: KeyboardEvent<HTMLInputElement>) => {
       onKeyDown?.(event);
 
@@ -76,14 +78,14 @@ function RlsInputPasswordComponent({
     [onKeyDown, onEnter]
   );
 
-  const _onKeyUp = useCallback(
+  const onKeyUpPassword = useCallback(
     (event: KeyboardEvent<HTMLInputElement>) => {
       onKeyUp?.(event);
     },
     [onKeyUp]
   );
 
-  const _onFocus = useCallback(
+  const onFocusPassword = useCallback(
     (event: FocusEvent<HTMLInputElement>) => {
       formControl?.focus();
       setFocused(() => true);
@@ -92,7 +94,7 @@ function RlsInputPasswordComponent({
     [formControl, onFocus]
   );
 
-  const _onBlur = useCallback(
+  const onBlurPassword = useCallback(
     (event: FocusEvent<HTMLInputElement>) => {
       formControl?.blur();
       setFocused(() => false);
@@ -119,11 +121,11 @@ function RlsInputPasswordComponent({
         disabled={disabledInput}
         readOnly={readOnly}
         value={valueInput}
-        onFocus={_onFocus}
-        onBlur={_onBlur}
-        onChange={_onChange}
-        onKeyDown={_onKeyDown}
-        onKeyUp={_onKeyUp}
+        onFocus={onFocusPassword}
+        onBlur={onBlurPassword}
+        onChange={onChangePassword}
+        onKeyDown={onKeyDownPassword}
+        onKeyUp={onKeyUpPassword}
       />
     </div>
   );

@@ -87,6 +87,8 @@ function RlsInputComponent({
     if (formControl && !Object.is(formControl.value, valueSent.current)) {
       const valueControl = valueToInput(formControl.value);
 
+      valueSent.current = formControl.value;
+
       if (valueInput !== valueControl) {
         setValueInput(valueControl);
       }
