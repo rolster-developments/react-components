@@ -56,6 +56,7 @@ interface ChooserAutocompleteProps<
   onSearch?: (pattern: string) => void;
   onSelect?: (value: NonNullable<T>) => void;
   onValue?: ((value?: T) => void) | ((value: T) => void);
+  panelClassName?: string;
   reference?: (value: T) => K;
   searching?: boolean;
   value?: T;
@@ -81,6 +82,7 @@ function RlsChooserAutocompleteTemplateComponent<
     action,
     children,
     formControl,
+    panelClassName,
     rlsSize,
     onSearch,
     rlsTheme,
@@ -208,6 +210,7 @@ function RlsChooserAutocompleteTemplateComponent<
         elements={autocomplete.coincidences}
         visible={autocomplete.listIsVisible}
         action={action}
+        className={panelClassName}
         disabled={disabled}
         higher={autocomplete.higher}
         render={render}
